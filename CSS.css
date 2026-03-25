@@ -1,0 +1,85 @@
+body {
+    font-family: 'Arial Narrow Bold', sans-serif;
+    margin: 0;
+    background: #f4f9fb;
+}
+
+/* MENU */
+nav {
+    display: flex;
+    justify-content: space-between;
+    background: #4db6c7;
+    padding: 15px;
+    color: white;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 10px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.hero img {
+    width: 700px;
+}
+
+/* BOTON */
+.btn {
+    background: #4db6c7;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* TITULOS */
+.titulo {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* FORM */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: auto;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    margin: 10px 0;
+    padding: 10px;
+}
+
+.formulario button {
+    background: #4db6c7;
+    color: white;
+    padding: 10px;
+    border: none;
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Citas</title>
+<link rel="stylesheet" href="CSS.css">
+<style>
+        h1{
+            text-align: center;
+        }
+        form{ 
+            border: 1px solid black;
+            border-radius: 5px;
+            padding: 20px;
+            width: 300px;
+            margin: 30px auto;
+        }
+
+        label{
+            font-weight: bold;
+            color: #4db6c7;
+        }
+        .mensaje{
+            text-align:center;
+            color:black;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+<nav>
+<h2>Clínica Dental</h2>
+<ul>
+<li><a href="Clinicadental.html">Inicio</a></li>
+<li><a href="Citas,formulario.html">Citas</a></li>
+</ul>
+</nav>
+</header>
+
+<h1 class="titulo">Agendar Cita</h1>
+
+<form id="miFormulario">
+        <label for="apellidos"> Apellidos </label><br>
+        <input type="text" id="apellidos" name="apellidos" required><br><br>
+
+        <label for="nombres"> Nombres </label><br>
+        <input type="text" id="nombres" name="nombres" required><br><br>
+
+        <label for="apellidos"> Tel&eacute;fono </label><br>
+        <input type="tel" id="telefono" name="telefono" required><br><br>
+
+        <label for="correo"> Correo Electr&oacute;nico </label><br>
+        <input type="email" id="correo" name="correo" required><br><br>
+
+        <label for="Edad"> Edad </label><br>
+        <input type="number" id="edad" name="edad" required><br><br>
+
+        <label for="Genero"> Genero </label><br>
+        <input type="text" id="genero" name="genero" required><br><br>
+
+        <button type="submit"> Enviar </button>
+    </form>
+
+    <button type="submit">Enviar</button>
+</form>
+<p class="mensaje" id="mensaje"></p>
+
+    <script>
+
+    const url = "https://script.google.com/macros/s/AKfycbzUF46pUJaVUXf8Mm9ZSk1MPhLoGrsJN_o5m0o_gNEoh3O5HdIjJSMEmGnGGwJhdjIqwg/exec"
+    
+
+    document.getElementById("miFormulario")
+    .addEventListener("submit", function(e){
+
+
+        e.preventDefault();
+
+        const datos = {
+            apellidos: document.getElementById("apellidos").value,
+            nombres: document.getElementById("nombres").value,
+            telefono: document.getElementById("telefono").value,
+            correo: document.getElementById("correo").value,
+            edad: document.getElementById("edad").value,
+            genero: document.getElementById("genero").value
+        };
+
+        fetch(url, {
+            method: "POST",
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("mensaje").innerHTML =
+            "Datos guardados correctamente";
+            document.getElementById("miformulario").reset();
+        })
+        .catch(error => {
+            document.getElementById("mensaje").innerHTML =
+            "Error al guardar";
+        });
+});
+        
+    </script>
+
+</body>
+</html>
